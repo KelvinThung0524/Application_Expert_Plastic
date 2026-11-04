@@ -277,7 +277,7 @@ flowchart LR
 
 ### 行表单（Wizard）
 
-用途：手工输入一行。字段：Date、Time、Product、Bales Qty、Out Throw (kg)、First Weight、Second Weight、Net Qty、U/Price、Trip Amt、Amount、Tax Code、Include Tax、Tax %、SST Amt、Sub-Total。本程序里水分各框和 Split Products 按钮是隐藏的。
+用途：手工输入一行。字段：Date、Time、Product、Bales Qty、Out Throw (kg)、First Weight、Second Weight、Net Qty、U/Price、Trip Amt、Amount、Tax Code、Include Tax、Tax %、SST Amt、Sub-Total。其中 Amount、SST Amt 和 Sub-Total 是关闭的（由程序计算）。本程序里水分各框和 Split Products 按钮是隐藏的。
 
 ### 公共称重（Weighing > 3）
 
@@ -318,7 +318,7 @@ flowchart LR
 
 按钮：**Pick Ticket** 列出对方未开票的过磅单行（带累计余额），把你选的那一行加成一行发票行，然后再次列出，直到你关闭列表。**Pick By Date** 询问日期范围，列出对方在该范围内的未开票行，确认后把它们全部加入（遇到第一行金额为 0 的就悄悄停止）。**Update Payment Status**（发票已付时标题变为 Set Unpaid Payment）在已付和未付之间切换。底部的合计：Total Qty、Total RM、Total SST。
 
-发票行表格：No、Ticket No、D/O No、Date、Description、Qty(MT)、U/Price、Amount (RM)、Tax Code、Inc Tax、SST %、SST Amt、Sub Total。弹出的行表单显示 Ticket No、DO No、Date、Vehicle No、Product、Name、Qty、Price、Gross Amt、Tax Code、SST Inclusive、%、Tax Amt、Sub-Total。两个发票屏幕上都有一个隐藏的按钮"Export Sales Invoice To AR"，但它什么也不做。
+发票行表格：No、Ticket No、D/O No、Date、Description、Qty(MT)、U/Price、Amount (RM)、Tax Code、Inc Tax、SST %、SST Amt、Sub Total。弹出的行表单显示 Ticket No、DO No、Date、Vehicle No、Product、Name、Qty、Price、Gross Amt、Tax Code、SST Inclusive、%、Tax Amt、Sub-Total。按钮"Export Sales Invoice To AR"什么也不做：它在销售发票屏幕上可见，在采购发票屏幕上隐藏。
 
 ### Customer 和 Supplier（Table > 1 和 2）
 
@@ -1230,7 +1230,7 @@ flowchart TB
 - **编辑锁定：**`IsCannotEdit`（INV.CPP:70-90 对应表 `arinv`，PINV.CPP:72-92 对应表 `apinv`）：除非 `UserLevel() >= 999`，有相同 `refno` 的行会给出"Invoice Already Post to ACC System, cannot edit"。因为程序是以过磅单号而不是发票号写会计发票的，这个锁很少触发。
 - **打印：**选择清单 `ITRAN.set`（"Invoice" `itran.rpt`、"Tax Invoice" `itran2.rpt`）和 `PURITRAN.set`（"Purchase Invoice" `puritran.rpt`），`itran` 和 `puritran` 设为一张表单，带 Crystal 预览，并打印视图 `lp_itran` 和 `lp_puritran`（MENU.CPP:242-248、261-264）。针式例程 `Pitran`（PITRAN.CPP:56-89）没有接上（INV.CPP:214、PINV.CPP:218）。
 - **表：**写入 `itran`/`puritran`、`tritem`；读取视图 `ddata_unbill_data`、`rdata_unbill_data`、`taxcode`、`pt`、`debtor`、`creditor`、`arinv`/`apinv`（锁）、`user`。关键类型：`REFNO` nvarchar(9)/(13)（提示）、`KEY` int。**流水号：**`TICKETNO` 行 `itran`、`puritran`。**部门：**会计。
-- **隐藏或失效的按钮：**"Export Sales Invoice To AR"（`IDC_BUTTON2`）在两个模板里都被隐藏和禁用，也没有处理函数；`OnAutoCreateInvoice`（INV.CPP:332-340、PINV.CPP:337-346）不在消息映射里（INV.CPP:55、PINV.CPP:57）。
+- **隐藏或失效的按钮：**"Export Sales Invoice To AR"（`IDC_BUTTON2`）在 `IDD_INV` 模板里可见且启用，在 `IDD_PINV` 里隐藏并禁用，两者都没有处理函数；`OnAutoCreateInvoice`（INV.CPP:332-340、PINV.CPP:337-346）不在消息映射里（INV.CPP:55、PINV.CPP:57）。
 
 ### 2.5.6 其他发票
 

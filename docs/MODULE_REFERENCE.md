@@ -275,7 +275,7 @@ Buttons: Accept weight, Cancel. On the first weight of a ticket the product, pri
 
 ### Line form (Wizard)
 
-Purpose: type a line by hand. Fields: Date, Time, Product, Bales Qty, Out Throw (kg), First Weight, Second Weight, Net Qty, U/Price, Trip Amt, Amount, Tax Code, Include Tax, Tax %, SST Amt, Sub-Total. The moisture boxes and the Split Products button are hidden in this program.
+Purpose: type a line by hand. Fields: Date, Time, Product, Bales Qty, Out Throw (kg), First Weight, Second Weight, Net Qty, U/Price, Trip Amt, Amount, Tax Code, Include Tax, Tax %, SST Amt, Sub-Total. Amount, SST Amt and Sub-Total are switched off (the program calculates them). The moisture boxes and the Split Products button are hidden in this program.
 
 ### Public Weighing (Weighing > 3)
 
@@ -316,7 +316,7 @@ Purpose: bill tickets to one party. Sales Invoice: supplier, receiving tickets. 
 
 Buttons: **Pick Ticket** lists the party's unbilled ticket lines (with a running balance) and adds the one you choose as an invoice line, then lists again until you close the list. **Pick By Date** asks for a date range, lists the party's unbilled lines in it, and after you confirm the list adds all of them (it stops quietly at the first line whose amount is 0). **Update Payment Status** (the caption changes to Set Unpaid Payment when the invoice is paid) switches paid and unpaid. Totals at the bottom: Total Qty, Total RM, Total SST.
 
-Invoice line grid: No, Ticket No, D/O No, Date, Description, Qty(MT), U/Price, Amount (RM), Tax Code, Inc Tax, SST %, SST Amt, Sub Total. The popup line form shows Ticket No, DO No, Date, Vehicle No, Product, Name, Qty, Price, Gross Amt, Tax Code, SST Inclusive, %, Tax Amt, Sub-Total. A hidden button "Export Sales Invoice To AR" exists on both invoice screens but does nothing.
+Invoice line grid: No, Ticket No, D/O No, Date, Description, Qty(MT), U/Price, Amount (RM), Tax Code, Inc Tax, SST %, SST Amt, Sub Total. The popup line form shows Ticket No, DO No, Date, Vehicle No, Product, Name, Qty, Price, Gross Amt, Tax Code, SST Inclusive, %, Tax Amt, Sub-Total. The button "Export Sales Invoice To AR" does nothing: it is visible on the Sales Invoice screen and hidden on the Purchase Invoice screen.
 
 ### Customer and Supplier (Table > 1 and 2)
 
@@ -1228,7 +1228,7 @@ flowchart TB
 - **Edit lock:** `IsCannotEdit` (INV.CPP:70-90 for table `arinv`, PINV.CPP:72-92 for table `apinv`): unless `UserLevel() >= 999`, a row with the same `refno` gives "Invoice Already Post to ACC System, cannot edit". Because the programs write accounting invoices under the ticket number and not under the invoice number, this lock seldom triggers.
 - **Printing:** the choice lists `ITRAN.set` ("Invoice" `itran.rpt`, "Tax Invoice" `itran2.rpt`) and `PURITRAN.set` ("Purchase Invoice" `puritran.rpt`), with `itran` and `puritran` set to one form with Crystal preview and print views `lp_itran` and `lp_puritran` (MENU.CPP:242-248, 261-264). The dot-matrix routine `Pitran` (PITRAN.CPP:56-89) is not hooked (INV.CPP:214, PINV.CPP:218).
 - **Tables:** writes `itran`/`puritran`, `tritem`; reads views `ddata_unbill_data`, `rdata_unbill_data`, `taxcode`, `pt`, `debtor`, `creditor`, `arinv`/`apinv` (lock), `user`. Key types: `REFNO` nvarchar(9)/(13) (hint), `KEY` int. **Running numbers:** `TICKETNO` rows `itran`, `puritran`. **Department:** accounts.
-- **Hidden or dead buttons:** "Export Sales Invoice To AR" (`IDC_BUTTON2`) is hidden and disabled in both templates and has no handler; `OnAutoCreateInvoice` (INV.CPP:332-340, PINV.CPP:337-346) is not in the message map (INV.CPP:55, PINV.CPP:57).
+- **Hidden or dead buttons:** "Export Sales Invoice To AR" (`IDC_BUTTON2`) is visible and enabled in the `IDD_INV` template but hidden and disabled in `IDD_PINV`, and has no handler in either; `OnAutoCreateInvoice` (INV.CPP:332-340, PINV.CPP:337-346) is not in the message map (INV.CPP:55, PINV.CPP:57).
 
 ### 2.5.6 Other invoices
 
