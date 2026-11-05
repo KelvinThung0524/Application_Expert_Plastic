@@ -492,7 +492,7 @@ The program has no status column on tickets; these are the states you will meet.
 | Term | English | Malay | Chinese |
 |---|---|---|---|
 | Weighbridge | Truck scale | Jambatan timbang | 地磅 |
-| Ticket / docket | Weighing document | Tiket | 磅单 |
+| Ticket / docket | Weighing document | Tiket | 过磅单 |
 | Receiving | Goods bought in | Terimaan | 收货 |
 | Despatch | Goods sold out | Penghantaran | 发货 |
 | Public weighing | Weighing service for outsiders | Timbang awam | 公众过磅 |

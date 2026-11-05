@@ -236,7 +236,7 @@ flowchart LR
 | Seller / Buyer | 对方 | 可选，但价格和税取决于它 | 从 Supplier 或 Customer 列表选 |
 | Transporter | 运输公司 | 可选 | 选择，或由货车带出 |
 | Driver | 司机的 I/C 或护照号码（框的标签是 Driver） | 可选 | 从 I/C 登记里选；姓名显示在旁边 |
-| Tender | 合同参考 | 可选 | 从 Tender 列表选 |
+| Tender | 合约参考 | 可选 | 从 Tender 列表选 |
 | Ticket Date, Ticket Time | 过磅单创建的时间 | 自动 | 系统日期和时间 |
 | DO No, DO Date | 送货单号和日期 | 可选 | 输入 |
 | Remarks (two lines) | 自由备注 | 可选 | 输入 |
@@ -494,7 +494,7 @@ flowchart LR
 | Term | English | Malay | Chinese |
 |---|---|---|---|
 | Weighbridge | Truck scale | Jambatan timbang | 地磅 |
-| Ticket / docket | Weighing document | Tiket | 磅单 |
+| Ticket / docket | Weighing document | Tiket | 过磅单 |
 | Receiving | Goods bought in | Terimaan | 收货 |
 | Despatch | Goods sold out | Penghantaran | 发货 |
 | Public weighing | Weighing service for outsiders | Timbang awam | 公众过磅 |
